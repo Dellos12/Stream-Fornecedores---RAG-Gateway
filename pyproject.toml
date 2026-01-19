@@ -1,0 +1,30 @@
+
+[project]
+name = "stream-fornecedores"
+version = "0.1.0"
+description = "Sistema RAG para fornecedores e clientes"
+authors = [
+    {name = "Dellos12", email = "DellosDevOps@outlook.com"}
+]
+# No padrão novo [project], o Poetry 2.0 ainda procura o package-mode em [tool.poetry]
+# ou assume o padrão se a estrutura de pastas estiver correta.
+
+requires-python = ">=3.12,<3.15"
+
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "redis>=5.0.0",
+    "pika>=1.3.2",        # Pika é a biblioteca padrão para RabbitMQ em Python
+    "sentence-transformers>=3.0.0",
+    "torch>=2.0.0",
+    "qdrant-client>=1.9.0"
+]
+
+[tool.poetry]
+package-mode = false  # <--- Corrigido (tinha um 'c' faltando e deve estar aqui)
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+

@@ -1,0 +1,37 @@
+services:
+
+  vector_db:
+    image: qdrant/qdrant:latest
+    container_name: qdrant_rag
+    ports:
+      
+      - "6333:6333" # Interface HTTP
+      - "6334:6334" # Interface gRPC
+    
+    volumes:
+      - ./data/vectors:/qdrant/storage
+    
+    # Mensageria (RabbitMQ)
+  
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbit_gag
+    ports:
+      
+      - "5672:5672"     # Porta do serviço de mensagems
+      - "15672:15672"   # Painel visual (Dashboard)
+    
+    environment:
+      RABBITMQ_DEFAULT_USER: user
+      RABBITMQ_DEFAULT_PASS: password
+
+  # Cache e Controle de Fluxo
+  redis:
+    image: redis:alpine
+    container_name: redis_rag
+    ports:
+      - "6379:6379"
+
+networks:
+  default:
+    name: rag_network      
